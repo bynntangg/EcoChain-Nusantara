@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>EcoChain Nusantara</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --green-darkest:#062318;--green-dark:#0a3b2f;--green-mid:#1b5e46;--green-light:#2b7a4b;--green-accent:#34d399;--green-soft:#d1fae5;
+  --bg:#f0f4f0;--card:#fff;--text:#111;--muted:#64748b;--border:#e2e8f0;
+  --amber:#f59e0b;--red:#ef4444;--blue:#3b82f6;--purple:#8b5cf6;
+}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+#app{max-width:430px;margin:0 auto;min-height:100vh;background:#fff;position:relative;overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,0.15)}
+
+/* HEADER */
+.header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:14px 18px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:38px;height:38px;background:linear-gradient(135deg,var(--green-dark),var(--green-light));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.logo-text{font-size:17px;font-weight:900;background:linear-gradient(135deg,var(--green-dark),var(--green-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.network-badge{display:flex;align-items:center;gap:5px;background:#f1f5f9;border-radius:20px;padding:5px 11px;font-size:10px;font-weight:700;color:#475569}
+.net-dot{width:6px;height:6px;border-radius:50%;background:#22c55e;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+
+/* SECTIONS */
+section{display:none;padding:18px 18px 130px;opacity:0;transform:translateY(12px);transition:opacity .3s ease,transform .3s ease}
+section.active{display:block;opacity:1;transform:translateY(0)}
+
+/* CAROUSEL */
+.carousel-wrap{position:relative;border-radius:20px;overflow:hidden;margin-bottom:20px;background:#000;aspect-ratio:16/9}
+.carousel-track{display:flex;transition:transform .5s cubic-bezier(.25,.8,.25,1);height:100%}
+.carousel-slide{min-width:100%;height:100%;position:relative;overflow:hidden}
+.carousel-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.carousel-slide .slide-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,35,24,.8),transparent);display:flex;align-items:flex-end;padding:14px}
+.slide-caption{color:#fff;font-size:13px;font-weight:700;line-height:1.3}
+.slide-sub{font-size:10px;font-weight:400;opacity:.8;margin-top:2px}
+.carousel-dots{position:absolute;bottom:10px;right:12px;display:flex;gap:4px}
+.c-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);cursor:pointer;transition:all .3s}
+.c-dot.active{width:18px;background:#fff;border-radius:4px}
+.carousel-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.2);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.3);color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.carousel-btn:hover{background:rgba(255,255,255,.4)}
+.cbtn-left{left:10px}.cbtn-right{right:10px}
+
+/* CARDS */
+.card{background:#fff;border-radius:18px;border:1px solid var(--border);padding:16px;margin-bottom:14px;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+.card-dark{background:linear-gradient(145deg,#0a2a20,#163d2c);color:#fff;border:none;box-shadow:0 8px 32px rgba(6,35,24,.4)}
+.card-green{background:linear-gradient(135deg,var(--green-dark),var(--green-mid));color:#fff;border:none}
+
+/* STEP BADGE */
+.step-badge{display:inline-flex;align-items:center;gap:5px;background:var(--green-soft);color:var(--green-dark);border-radius:20px;padding:4px 12px;font-size:10px;font-weight:800;margin-bottom:10px}
+.page-title{font-size:22px;font-weight:900;line-height:1.2;margin-bottom:4px}
+.page-sub{font-size:12px;color:var(--muted);margin-bottom:16px}
+
+/* ROLE SELECTOR */
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.role-card{background:#fff;border:2px solid var(--border);border-radius:16px;padding:14px 12px;text-align:center;cursor:pointer;transition:all .25s}
+.role-card:hover{border-color:var(--green-mid);transform:translateY(-2px)}
+.role-card.selected{border-color:var(--green-mid);background:var(--green-soft);transform:translateY(-2px);box-shadow:0 4px 16px rgba(27,94,70,.2)}
+.role-icon{font-size:26px;display:block;margin-bottom:6px}
+.role-name{font-size:12px;font-weight:800;color:var(--green-dark)}
+.role-desc{font-size:9px;color:var(--muted);margin-top:2px}
+
+/* UPLOAD ZONE */
+.upload-zone{border:2px dashed var(--green-accent);border-radius:16px;padding:20px;text-align:center;background:linear-gradient(135deg,#f0fdf4,#ecfdf5);cursor:pointer;transition:all .3s;position:relative}
+.upload-zone:hover{border-color:var(--green-mid);background:#d1fae5}
+.upload-zone input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.upload-zone .uz-icon{font-size:28px;margin-bottom:8px;display:block}
+.upload-progress{display:none;margin-top:10px}
+.progress-bar{height:6px;background:#e2e8f0;border-radius:4px;overflow:hidden;margin-top:6px}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--green-mid),var(--green-accent));border-radius:4px;width:0;transition:width .1s}
+.uploaded-preview{display:none;background:#fff;border-radius:12px;border:1px solid var(--green-soft);padding:10px;margin-top:10px}
+
+/* FORM ELEMENTS */
+.form-group{margin-bottom:14px}
+.form-label{display:block;font-size:11px;font-weight:800;color:#374151;margin-bottom:6px}
+.form-input{width:100%;background:#f8fafc;border:1.5px solid var(--border);border-radius:12px;padding:11px 14px;font-size:13px;font-family:inherit;transition:all .2s;outline:none}
+.form-input:focus{border-color:var(--green-mid);background:#fff;box-shadow:0 0 0 3px rgba(27,94,70,.1)}
+.input-group{display:flex;gap:8px}
+.input-group .form-input{flex:1}
+.gps-btn{background:var(--green-dark);color:#fff;border:none;border-radius:12px;padding:11px 14px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all .2s}
+.gps-btn:hover{background:var(--green-mid)}
+
+/* ACTIVITY GRID */
+.activity-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.activity-item{background:#fff;border:2px solid var(--border);border-radius:14px;padding:10px;cursor:pointer;transition:all .2s}
+.activity-item:hover{border-color:var(--green-mid)}
+.activity-item.active{border-color:var(--green-mid);background:var(--green-soft)}
+.act-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.act-icon{font-size:18px}
+.act-credit{font-size:9px;font-weight:800;color:var(--green-mid);background:var(--green-soft);padding:2px 6px;border-radius:6px}
+.act-name{font-size:11px;font-weight:800}
+
+/* AI PANEL */
+.ai-panel{background:linear-gradient(135deg,#1e1b4b,#312e81);border-radius:18px;padding:16px;margin-bottom:14px;color:#fff;position:relative;overflow:hidden}
+.ai-scan-line{position:absolute;top:-100%;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,#a78bfa,transparent);animation:scan 3s linear infinite}
+@keyframes scan{to{top:120%}}
+.ai-meter{height:10px;background:rgba(255,255,255,.15);border-radius:6px;overflow:hidden;margin:10px 0}
+.ai-fill{height:100%;border-radius:6px;transition:width 1.5s ease}
+
+/* SATELLITE VIEW */
+.sat-view{background:#0f1a2e;border-radius:18px;overflow:hidden;height:180px;position:relative;margin-bottom:14px}
+.sat-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(52,211,153,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(52,211,153,.1) 1px,transparent 1px);background-size:20px 20px}
+.sat-point{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--green-accent);animation:satPulse 2s infinite}
+@keyframes satPulse{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}50%{box-shadow:0 0 0 12px rgba(52,211,153,0)}}
+.sat-label{position:absolute;background:rgba(52,211,153,.2);border:1px solid var(--green-accent);border-radius:6px;padding:3px 8px;font-size:9px;color:var(--green-accent);font-family:'JetBrains Mono',monospace}
+.scan-overlay{position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,transparent,var(--green-accent),transparent);animation:scanH 2.5s linear infinite}
+@keyframes scanH{0%{top:0}100%{top:100%}}
+
+/* BLOCKCHAIN */
+.hash-card{background:#0d1f1a;border:1px solid #1a3a2a;border-radius:18px;padding:18px;color:#fff;margin-bottom:14px;font-family:'JetBrains Mono',monospace}
+.hash-text{font-size:10px;color:#34d399;word-break:break-all;line-height:1.6}
+.blockchain-step{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fff;border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+.bs-num{width:28px;height:28px;border-radius:50%;background:var(--green-soft);color:var(--green-dark);font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.bs-num.done{background:var(--green-mid);color:#fff}
+.bs-text{font-size:12px;font-weight:600;flex:1}
+.bs-status{font-size:10px;color:var(--muted)}
+.bs-status.ok{color:#22c55e;font-weight:800}
+
+/* WALLET BALANCE */
+.balance-hero{background:linear-gradient(145deg,#0a2218,#173d2c);border-radius:24px;padding:24px;color:#fff;margin-bottom:16px;position:relative;overflow:hidden}
+.balance-bg-circle{position:absolute;border-radius:50%;background:rgba(52,211,153,.08)}
+.balance-amount{font-size:38px;font-weight:900;letter-spacing:-2px;margin:8px 0}
+.balance-label{font-size:11px;color:rgba(255,255,255,.6);font-weight:600}
+.balance-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:12px}
+
+/* STATS GRID */
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.stat-card{background:#fff;border-radius:16px;border:1px solid var(--border);padding:14px}
+.stat-icon{font-size:20px;margin-bottom:6px}
+.stat-label{font-size:10px;color:var(--muted);font-weight:600}
+.stat-value{font-size:18px;font-weight:900;color:var(--green-dark);margin-top:2px}
+
+/* WITHDRAW FORM */
+.method-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0}
+.method-card{border:2px solid var(--border);border-radius:12px;padding:10px 6px;text-align:center;cursor:pointer;transition:all .2s}
+.method-card:hover{border-color:var(--green-mid)}
+.method-card.selected{border-color:var(--green-mid);background:var(--green-soft)}
+.method-icon{font-size:18px;display:block;margin-bottom:4px}
+.method-name{font-size:10px;font-weight:700}
+
+/* HISTORY */
+.hist-item{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border)}
+.hist-item:last-child{border-bottom:none}
+.hist-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;margin-right:10px;flex-shrink:0}
+.hist-green{background:var(--green-soft)}
+.hist-red{background:#fef2f2}
+.hist-info{flex:1}
+.hist-desc{font-size:12px;font-weight:700}
+.hist-date{font-size:10px;color:var(--muted);margin-top:1px}
+.hist-amount{font-size:14px;font-weight:900}
+.hist-plus{color:var(--green-mid)}
+.hist-minus{color:var(--red)}
+
+/* DASHBOARD CHART */
+.impact-card{background:linear-gradient(135deg,var(--green-dark),var(--green-mid));border-radius:22px;padding:20px;color:#fff;margin-bottom:14px}
+.impact-total{font-size:44px;font-weight:900;letter-spacing:-2px}
+.impact-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.impact-stat{background:rgba(255,255,255,.1);border-radius:14px;padding:12px}
+.impact-stat-val{font-size:20px;font-weight:900}
+.impact-stat-label{font-size:10px;opacity:.7;margin-top:2px}
+.chart-wrap{background:#fff;border-radius:18px;border:1px solid var(--border);padding:16px;margin-bottom:14px}
+
+/* BUTTONS */
+.btn-primary{width:100%;background:linear-gradient(135deg,var(--green-dark),var(--green-mid));color:#fff;border:none;border-radius:14px;padding:15px;font-size:14px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s;font-family:inherit}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(10,59,47,.4)}
+.btn-primary:active{transform:scale(.98)}
+.btn-secondary{width:100%;background:#fff;color:var(--green-dark);border:2px solid var(--green-soft);border-radius:14px;padding:13px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s;font-family:inherit;margin-top:10px}
+.btn-secondary:hover{border-color:var(--green-mid);background:var(--green-soft)}
+.btn-small{background:var(--green-soft);color:var(--green-dark);border:none;border-radius:10px;padding:8px 14px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s}
+.btn-small:hover{background:var(--green-mid);color:#fff}
+.btn-danger{background:#fef2f2;color:var(--red);border:1px solid #fecaca;border-radius:10px;padding:8px 14px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s}
+.btn-max{background:none;border:none;color:var(--green-mid);font-size:10px;font-weight:800;cursor:pointer;font-family:inherit;padding:4px 0;text-decoration:underline}
+
+/* TOAST */
+.toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:11px 22px;border-radius:40px;font-size:13px;font-weight:600;z-index:9999;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:toastIn .3s ease;white-space:nowrap}
+.toast.success{background:#065f46}
+.toast.error{background:#991b1b}
+@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(15px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+
+/* BOTTOM NAV */
+.bottom-nav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:calc(100% - 36px);max-width:394px;background:rgba(255,255,255,.95);backdrop-filter:blur(16px);border-radius:24px;border:1px solid var(--border);box-shadow:0 8px 32px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:space-around;padding:10px 8px;z-index:999}
+.nav-btn{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;cursor:pointer;padding:6px 10px;border-radius:14px;transition:all .2s;font-family:inherit}
+.nav-btn:hover,.nav-btn.active{background:var(--green-soft)}
+.nav-btn .nb-icon{font-size:20px}
+.nav-btn .nb-label{font-size:8px;font-weight:700;color:var(--muted)}
+.nav-btn.active .nb-label{color:var(--green-dark)}
+.nav-center{background:linear-gradient(135deg,var(--green-dark),var(--green-mid));border:3px solid #fff;border-radius:50%;width:52px;height:52px;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;box-shadow:0 4px 16px rgba(10,59,47,.5);margin-top:-12px;transition:all .2s}
+.nav-center:hover{transform:scale(1.08)}
+
+/* MODAL */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:2000;align-items:center;justify-content:center;padding:20px}
+.modal-bg.show{display:flex}
+.modal{background:#fff;border-radius:24px;padding:24px;width:100%;max-width:380px;animation:modalIn .3s ease}
+@keyframes modalIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+.modal-title{font-size:17px;font-weight:900;margin-bottom:12px}
+.modal-close{position:absolute;top:16px;right:16px;background:none;border:none;font-size:20px;cursor:pointer;color:var(--muted)}
+
+/* KTP UPLOAD AREA */
+.ktp-uploaded{display:none;background:var(--green-soft);border-radius:14px;padding:12px;border:2px solid var(--green-accent);margin-top:10px}
+.ktp-file-row{display:flex;align-items:center;gap:10px}
+.ktp-thumb{width:48px;height:48px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+
+/* AI typing animation */
+.ai-typing span{display:inline-block;width:6px;height:6px;background:#a78bfa;border-radius:50%;animation:blink .9s infinite;margin:0 1px}
+.ai-typing span:nth-child(2){animation-delay:.2s}
+.ai-typing span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* ANIMATIONS */
+.fade-up{animation:fadeUp .5s ease forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* TREE COUNT */
+.tree-counter{background:var(--green-soft);border-radius:14px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.counter-val{font-size:26px;font-weight:900;color:var(--green-dark)}
+
+/* ALERT */
+.alert{border-radius:14px;padding:12px 14px;margin-bottom:14px;display:flex;gap:10px;align-items:flex-start}
+.alert-green{background:#f0fdf4;border:1px solid #bbf7d0}
+.alert-amber{background:#fffbeb;border:1px solid #fde68a}
+.alert-blue{background:#eff6ff;border:1px solid #bfdbfe}
+
+/* CONFETTI */
+.confetti-piece{position:fixed;width:8px;height:8px;border-radius:2px;animation:confettiFall linear forwards}
+@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-thumb{background:var(--green-accent);border-radius:4px}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo">
+    <div class="logo-icon">🌿</div>
+    <div>
+      <div class="logo-text">EcoChain Nusantara</div>
+      <div style="font-size:9px;color:var(--muted);font-weight:600;margin-top:-1px">Platform Karbon Digital</div>
+    </div>
+  </div>
+  <div class="network-badge"><div class="net-dot"></div> Polygon Mainnet</div>
+</div>
+
+<main id="main">
+
+<!-- ===== PAGE 1: PROFIL & PENDAFTARAN ===== -->
+<section id="p1" class="active">
+  <div style="margin-bottom:6px">
+    <div class="step-badge">👤 Langkah 1/6 · Pendaftaran</div>
+    <div class="page-title">Verifikasi Identitas & Profil</div>
+    <div class="page-sub">Pilih peran Anda dan verifikasi identitas untuk memulai</div>
+  </div>
+
+  <!-- CAROUSEL -->
+  <div class="carousel-wrap" id="carousel1">
+    <div class="carousel-track" id="track1">
+      <div class="carousel-slide">
+        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800&q=80" alt="Penanaman pohon">
+        <div class="slide-overlay"><div><div class="slide-caption">🌳 Aksi Nyata untuk Bumi</div><div class="slide-sub">Setiap pohon yang ditanam menghasilkan kredit karbon bersertifikat</div></div></div>
+      </div>
+      <div class="carousel-slide">
+        <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=800&q=80" alt="Energi terbarukan">
+        <div class="slide-overlay"><div><div class="slide-caption">☀️ Energi Bersih Nusantara</div><div class="slide-sub">UMKM hijau & solar panel desa dapat kredit karbon ekstra</div></div></div>
+      </div>
+      <div class="carousel-slide">
+        <img src="https://images.unsplash.com/photo-1586771107445-d3ca888129ff?w=800&q=80" alt="Komunitas">
+        <div class="slide-overlay"><div><div class="slide-caption">🤝 Komunitas Konservasi</div><div class="slide-sub">Gambut & hutan mangrove: nilai karbon tertinggi Indonesia</div></div></div>
+      </div>
+      <div class="carousel-slide">
+        <img src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=800&q=80" alt="Petani">
+        <div class="slide-overlay"><div><div class="slide-caption">👨‍🌾 Petani & Agroforestri</div><div class="slide-sub">Sistem tumpang sari pohon + sawah = penghasilan karbon tambahan</div></div></div>
+      </div>
+    </div>
+    <button class="carousel-btn cbtn-left" onclick="carouselPrev('carousel1','track1',4)">‹</button>
+    <button class="carousel-btn cbtn-right" onclick="carouselNext('carousel1','track1',4)">›</button>
+    <div class="carousel-dots" id="dots1">
+      <div class="c-dot active" onclick="carouselGo('track1',4,0,'dots1')"></div>
+      <div class="c-dot" onclick="carouselGo('track1',4,1,'dots1')"></div>
+      <div class="c-dot" onclick="carouselGo('track1',4,2,'dots1')"></div>
+      <div class="c-dot" onclick="carouselGo('track1',4,3,'dots1')"></div>
+    </div>
+  </div>
+
+  <div class="role-grid">
+    <div class="role-card selected" onclick="selectRole(this,'penanam')" id="role-penanam">
+      <span class="role-icon">🌳</span>
+      <div class="role-name">Penanam Pohon</div>
+      <div class="role-desc">Individual / Kel. Tani</div>
+    </div>
+    <div class="role-card" onclick="selectRole(this,'umkm')" id="role-umkm">
+      <span class="role-icon">🏪</span>
+      <div class="role-name">UMKM Hijau</div>
+      <div class="role-desc">Energi terbarukan</div>
+    </div>
+    <div class="role-card" onclick="selectRole(this,'komunitas')" id="role-komunitas">
+      <span class="role-icon">🤝</span>
+      <div class="role-name">Komunitas</div>
+      <div class="role-desc">Gambut / Konservasi</div>
+    </div>
+    <div class="role-card" onclick="selectRole(this,'petani')" id="role-petani">
+      <span class="role-icon">👨‍🌾</span>
+      <div class="role-name">Petani</div>
+      <div class="role-desc">Agroforestri</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+      <div style="width:36px;height:36px;background:#eff6ff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px">🪪</div>
+      <div>
+        <div style="font-size:13px;font-weight:800;color:#1e40af">Verifikasi KTP / Paspor</div>
+        <div style="font-size:10px;color:var(--muted)">Wajib untuk sertifikat & transaksi on-chain</div>
+      </div>
+    </div>
+
+    <div class="upload-zone" id="ktpZone" onclick="triggerKTPUpload()">
+      <input type="file" id="ktpFileInput" accept="image/*" style="display:none" onchange="handleKTPUpload(this)">
+      <span class="uz-icon">📤</span>
+      <div style="font-size:13px;font-weight:700;color:var(--green-dark)">Upload Foto KTP / Paspor</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:4px">Klik atau seret file ke sini · JPG, PNG, PDF</div>
+      <div class="upload-progress" id="ktpProgress">
+        <div style="font-size:10px;font-weight:700;color:var(--green-mid)" id="ktpProgressText">Mengunggah...</div>
+        <div class="progress-bar"><div class="progress-fill" id="ktpProgressFill"></div></div>
+      </div>
+    </div>
+
+    <div class="ktp-uploaded" id="ktpUploaded">
+      <div class="ktp-file-row">
+        <div class="ktp-thumb">🪪</div>
+        <div style="flex:1">
+          <div style="font-size:12px;font-weight:800;color:var(--green-dark)" id="ktpFileName">ktp_dokumen.jpg</div>
+          <div style="font-size:10px;color:var(--muted)">✅ Terverifikasi · Enkripsi AES-256</div>
+          <div class="progress-bar" style="margin-top:4px"><div class="progress-fill" style="width:100%"></div></div>
+        </div>
+        <button onclick="removeKTP()" class="btn-danger" style="padding:6px 10px;font-size:12px">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">Nama Lengkap (sesuai KTP)</label>
+    <input class="form-input" type="text" id="namaInput" placeholder="cth: Budi Santoso" value="">
+  </div>
+  <div class="form-group">
+    <label class="form-label">Nomor Telepon / WhatsApp</label>
+    <input class="form-input" type="tel" id="teleponInput" placeholder="+62 812 xxxx xxxx">
+  </div>
+  <div class="form-group">
+    <label class="form-label">Kabupaten / Kota</label>
+    <select class="form-input" id="kotaInput">
+      <option value="">-- Pilih wilayah --</option>
+      <option>Bogor, Jawa Barat</option>
+      <option>Bandung, Jawa Barat</option>
+      <option>Jakarta Selatan</option>
+      <option>Yogyakarta, DIY</option>
+      <option>Malang, Jawa Timur</option>
+      <option>Makassar, Sulawesi Selatan</option>
+      <option>Medan, Sumatera Utara</option>
+      <option>Palembang, Sumatera Selatan</option>
+      <option>Pontianak, Kalimantan Barat</option>
+    </select>
+  </div>
+
+  <button class="btn-primary" onclick="goToProject()">📋 Daftarkan Proyek Mikro Saya →</button>
+</section>
+
+<!-- ===== PAGE 2: DATA PROYEK ===== -->
+<section id="p2">
+  <div class="step-badge">📍 Langkah 2/6 · Data Proyek</div>
+  <div class="page-title">Registrasi Proyek Mikro</div>
+  <div class="page-sub">Lokasi GPS, jenis aktivitas & dokumentasi lapangan</div>
+
+  <!-- Carousel proyek -->
+  <div class="carousel-wrap" id="carousel2">
+    <div class="carousel-track" id="track2">
+      <div class="carousel-slide">
+        <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=800&q=80" alt="Hutan">
+        <div class="slide-overlay"><div><div class="slide-caption">🌲 Penanaman Skala Desa</div><div class="slide-sub">Minimal 50 pohon untuk pendaftaran proyek</div></div></div>
+      </div>
+      <div class="carousel-slide">
+        <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&q=80" alt="Pertanian">
+        <div class="slide-overlay"><div><div class="slide-caption">🌾 Agroforestri Modern</div><div class="slide-sub">Kombinasi pertanian & kehutanan = kredit optimal</div></div></div>
+      </div>
+      <div class="carousel-slide">
+        <img src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=800&q=80" alt="Solar">
+        <div class="slide-overlay"><div><div class="slide-caption">⚡ Panel Surya Desa</div><div class="slide-sub">1 kWp = 0.6 tCO₂e per tahun tersertifikasi</div></div></div>
+      </div>
+    </div>
+    <button class="carousel-btn cbtn-left" onclick="carouselPrev('carousel2','track2',3)">‹</button>
+    <button class="carousel-btn cbtn-right" onclick="carouselNext('carousel2','track2',3)">›</button>
+    <div class="carousel-dots" id="dots2">
+      <div class="c-dot active" onclick="carouselGo('track2',3,0,'dots2')"></div>
+      <div class="c-dot" onclick="carouselGo('track2',3,1,'dots2')"></div>
+      <div class="c-dot" onclick="carouselGo('track2',3,2,'dots2')"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="form-label" style="margin-bottom:8px">📍 Koordinat GPS Lahan</div>
+    <div class="input-group">
+      <input class="form-input" type="text" id="gpsInput" placeholder="cth: -6.5971, 106.8060" value="-6.5971, 106.8060">
+      <button class="gps-btn" onclick="getGPS()">🛰️ Otomatis</button>
+    </div>
+    <div id="gpsStatus" style="font-size:10px;color:var(--green-mid);margin-top:6px;display:none">✅ Lokasi terdeteksi · Akurasi ±3m</div>
+  </div>
+
+  <div style="margin-bottom:14px">
+    <div class="form-label">🌿 Jenis Aksi Iklim</div>
+    <div class="activity-grid">
+      <div class="activity-item active" onclick="selectActivity(this,'pohon',2.1)" id="act-pohon">
+        <div class="act-header"><span class="act-icon">🌳</span><span class="act-credit">+2.1 tCO₂e/ha</span></div>
+        <div class="act-name">Penanaman Pohon</div>
+      </div>
+      <div class="activity-item" onclick="selectActivity(this,'kompos',0.8)" id="act-kompos">
+        <div class="act-header"><span class="act-icon">♻️</span><span class="act-credit" style="background:#fef3c7;color:#92400e">+0.8 tCO₂e</span></div>
+        <div class="act-name">Pengomposan</div>
+      </div>
+      <div class="activity-item" onclick="selectActivity(this,'solar',0.6)" id="act-solar">
+        <div class="act-header"><span class="act-icon">☀️</span><span class="act-credit" style="background:#fffbeb;color:#92400e">+0.6/kWp</span></div>
+        <div class="act-name">Solar Panel</div>
+      </div>
+      <div class="activity-item" onclick="selectActivity(this,'gambut',3.2)" id="act-gambut">
+        <div class="act-header"><span class="act-icon">🌊</span><span class="act-credit" style="background:#eff6ff;color:#1e40af">+3.2 tCO₂e</span></div>
+        <div class="act-name">Konservasi Gambut</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label" id="luasLabel">Luas Lahan (m²) / Jumlah Pohon</label>
+    <input class="form-input" type="number" id="luasInput" placeholder="cth: 5000" oninput="calcCarbon()">
+  </div>
+
+  <div class="tree-counter" id="treeCounter" style="display:none">
+    <div>
+      <div style="font-size:10px;color:var(--muted);font-weight:600">Estimasi Kredit Karbon</div>
+      <div class="counter-val" id="carbonEstimate">0 tCO₂e</div>
+    </div>
+    <div style="text-align:right">
+      <div style="font-size:10px;color:var(--muted);font-weight:600">Nilai Estimasi</div>
+      <div style="font-size:18px;font-weight:900;color:var(--amber)" id="rupiahEstimate">Rp 0</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <div class="form-label" style="margin-bottom:8px">📸 Upload Foto & Video Lapangan</div>
+    <div class="upload-zone" id="mediaZone">
+      <input type="file" id="mediaInput" accept="image/*,video/*" multiple style="position:absolute;opacity:0;inset:0;cursor:pointer;width:100%;height:100%" onchange="handleMediaUpload(this)">
+      <span class="uz-icon">📸</span>
+      <div style="font-size:13px;font-weight:700">Upload Foto / Video Geotagging</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:4px">Wajib ada timestamp · Bisa pilih banyak file</div>
+      <div class="upload-progress" id="mediaProgress">
+        <div style="font-size:10px;font-weight:700;color:var(--green-mid)" id="mediaProgressText">Menganalisis...</div>
+        <div class="progress-bar"><div class="progress-fill" id="mediaProgressFill"></div></div>
+      </div>
+    </div>
+    <div id="mediaPreviewGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px"></div>
+  </div>
+
+  <div class="ai-panel" style="margin-top:14px">
+    <div class="ai-scan-line"></div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+      <span style="font-size:20px">🤖</span>
+      <div>
+        <div style="font-size:12px;font-weight:900">AI Analisis Kelayakan Awal</div>
+        <div style="font-size:10px;opacity:.7">IPCC 2019 · Verra VCS Mikro</div>
+      </div>
+    </div>
+    <div style="font-size:11px;opacity:.8;margin-bottom:8px" id="aiEstimateText">Isi data lahan untuk mendapatkan estimasi AI</div>
+    <div class="ai-meter"><div class="ai-fill" id="aiFill" style="width:0;background:linear-gradient(90deg,#6d28d9,#a78bfa)"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:10px">
+      <span id="aiConfText">Confidence: --%</span>
+      <span id="aiMethodText">Metode IPCC Tier 2</span>
+    </div>
+  </div>
+
+  <button class="btn-primary" onclick="goToAI()">🛰️ Lanjut ke Verifikasi AI & Satelit →</button>
+  <button class="btn-secondary" onclick="goPage('p1')">← Kembali</button>
+</section>
+
+<!-- ===== PAGE 3: AI VERIFICATION ===== -->
+<section id="p3">
+  <div class="step-badge">🛰️ Langkah 3/6 · AI & Satelit</div>
+  <div class="page-title">Verifikasi Kecerdasan Buatan</div>
+  <div class="page-sub">Analisis citra satelit multispektral & computer vision</div>
+
+  <div class="sat-view">
+    <div class="sat-grid"></div>
+    <div class="sat-point" style="top:40%;left:45%" id="satPoint"></div>
+    <div class="scan-overlay"></div>
+    <div class="sat-label" style="top:12px;left:12px">📡 SENTINEL-2 · Resolusi 10m</div>
+    <div class="sat-label" style="top:12px;right:12px" id="satDate">2026-05-11</div>
+    <div class="sat-label" style="bottom:12px;left:12px" id="satCoord">-6.5971, 106.8060</div>
+    <div class="sat-label" style="bottom:12px;right:12px">Band: RGB+NIR</div>
+  </div>
+
+  <!-- Carousel AI features -->
+  <div class="carousel-wrap" id="carousel3" style="height:140px;margin-bottom:14px">
+    <div class="carousel-track" id="track3" style="height:100%">
+      <div class="carousel-slide">
+        <img src="https://images.unsplash.com/photo-1569428034239-f9565e32e224?w=800&q=80" alt="Satelit">
+        <div class="slide-overlay"><div><div class="slide-caption">🛰️ Citra Multispektral NDVI</div><div class="slide-sub">Deteksi vegetasi aktif real-time</div></div></div>
+      </div>
+      <div class="carousel-slide">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="AI">
+        <div class="slide-overlay"><div><div class="slide-caption">🤖 Computer Vision CNN</div><div class="slide-sub">Deteksi & hitung pohon otomatis via AI</div></div></div>
+      </div>
+      <div class="carousel-slide">
+        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80" alt="Data">
+        <div class="slide-overlay"><div><div class="slide-caption">📊 Analitik Biomassa</div><div class="slide-sub">Kalkulasi serapan karbon berdasarkan IPCC 2019</div></div></div>
+      </div>
+    </div>
+    <button class="carousel-btn cbtn-left" onclick="carouselPrev('carousel3','track3',3)">‹</button>
+    <button class="carousel-btn cbtn-right" onclick="carouselNext('carousel3','track3',3)">›</button>
+    <div class="carousel-dots" id="dots3">
+      <div class="c-dot active"></div><div class="c-dot"></div><div class="c-dot"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <div style="font-size:14px;font-weight:900">📊 Skor Kepercayaan AI</div>
+      <div style="font-size:32px;font-weight:900;color:var(--green-mid)" id="aiScoreDisplay">--</div>
+    </div>
+    <div class="progress-bar" style="height:10px"><div class="progress-fill" id="aiScoreFill" style="width:0"></div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">
+      <div style="background:#f8fafc;border-radius:12px;padding:10px">
+        <div style="font-size:10px;font-weight:800;margin-bottom:4px">🌲 Computer Vision</div>
+        <div style="font-size:12px;font-weight:700">Pohon: <span id="treesDetected">--</span></div>
+        <div style="font-size:10px;color:var(--muted)">Akurasi model: 97.4%</div>
+      </div>
+      <div style="background:#f8fafc;border-radius:12px;padding:10px">
+        <div style="font-size:10px;font-weight:800;margin-bottom:4px">🗺️ NDVI Index</div>
+        <div style="font-size:12px;font-weight:700"><span id="ndviVal">--</span> (sehat)</div>
+        <div style="font-size:10px;color:var(--muted)">Rentang: 0.6–0.9</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="aiResultCard" style="display:none" class="card fade-up">
+    <div style="font-size:13px;font-weight:900;color:var(--green-dark);margin-bottom:10px">✅ Hasil Verifikasi AI</div>
+    <div style="display:grid;gap:6px;font-size:12px">
+      <div style="display:flex;justify-content:space-between"><span style="color:var(--muted)">Luas terdeteksi:</span><span style="font-weight:800" id="r-luas">--</span></div>
+      <div style="display:flex;justify-content:space-between"><span style="color:var(--muted)">Kredit karbon:</span><span style="font-weight:800;color:var(--green-mid)" id="r-carbon">--</span></div>
+      <div style="display:flex;justify-content:space-between"><span style="color:var(--muted)">Metode:</span><span style="font-weight:800">IPCC 2019 Tier 2</span></div>
+      <div style="display:flex;justify-content:space-between"><span style="color:var(--muted)">Status:</span><span style="font-weight:800;color:#22c55e">Layak Sertifikasi ✅</span></div>
+    </div>
+  </div>
+
+  <button class="btn-primary" id="btnStartAI" onclick="runAIVerification()">🔍 Mulai Analisis AI Sekarang</button>
+  <button class="btn-primary" id="btnToBlockchain" style="display:none" onclick="goPage('p4')">⛓️ Catat ke Blockchain →</button>
+  <button class="btn-secondary" onclick="goPage('p2')">← Kembali ke Data Proyek</button>
+</section>
+
+<!-- ===== PAGE 4: BLOCKCHAIN REGISTRY ===== -->
+<section id="p4">
+  <div class="step-badge">⛓️ Langkah 4/6 · Blockchain</div>
+  <div class="page-title">Carbon Registry On-Chain</div>
+  <div class="page-sub">Data proyek dicatat permanen di Polygon blockchain</div>
+
+  <!-- Carousel blockchain -->
+  <div class="carousel-wrap" id="carousel4" style="height:140px;margin-bottom:14px">
+    <div class="carousel-track" id="track4" style="height:100%">
+      <div class="carousel-slide">
+        <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=800&q=80" alt="Blockchain">
+        <div class="slide-overlay"><div><div class="slide-caption">🔗 Immutable Carbon Registry</div><div class="slide-sub">Data tidak bisa dimanipulasi siapapun</div></div></div>
+      </div>
+      <div class="carousel-slide">
+        <img src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=800&q=80" alt="Token">
+        <div class="slide-overlay"><div><div class="slide-caption">🪙 Carbon Credit NFT</div><div class="slide-sub">Setiap kredit = 1 tCO₂e token unik</div></div></div>
+      </div>
+    </div>
+    <button class="carousel-btn cbtn-left" onclick="carouselPrev('carousel4','track4',2)">‹</button>
+    <button class="carousel-btn cbtn-right" onclick="carouselNext('carousel4','track4',2)">›</button>
+    <div class="carousel-dots" id="dots4">
+      <div class="c-dot active"></div><div class="c-dot"></div>
+    </div>
+  </div>
+
+  <div class="hash-card">
+    <div style="font-size:10px;color:#34d399;font-weight:700;margin-bottom:4px">🔐 Digital Signature · Unique Hash ID</div>
+    <div class="hash-text" id="blockchainHash">Menunggu proses...</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px;font-size:10px;color:rgba(255,255,255,.7)">
+      <div>📍 <span id="bc-location">-6.5971,106.8060</span></div>
+      <div>⏱️ <span id="bc-date">2026-05-11</span></div>
+      <div>📊 Confidence: <span id="bc-conf">--</span></div>
+      <div>🌎 IPCC Tier 2</div>
+    </div>
+  </div>
+
+  <div id="chainSteps">
+    <div class="blockchain-step"><div class="bs-num done">1</div><div class="bs-text">Verifikasi AI Selesai</div><div class="bs-status ok">✓ Done</div></div>
+    <div class="blockchain-step"><div class="bs-num" id="bsn2">2</div><div class="bs-text">Broadcast ke Polygon</div><div class="bs-status" id="bss2">Menunggu...</div></div>
+    <div class="blockchain-step"><div class="bs-num" id="bsn3">3</div><div class="bs-text">Konfirmasi Block (≈12 detik)</div><div class="bs-status" id="bss3">Menunggu...</div></div>
+    <div class="blockchain-step"><div class="bs-num" id="bsn4">4</div><div class="bs-text">Mint NFT Carbon Credit</div><div class="bs-status" id="bss4">Menunggu...</div></div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <div style="font-size:13px;font-weight:900;margin-bottom:8px">💰 Kredit Siap Dijual</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">
+      <span style="font-size:12px;color:var(--muted)">Total tersertifikasi</span>
+      <span style="font-size:22px;font-weight:900;color:var(--green-mid)" id="bcCarbonTotal">0 tCO₂e</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0">
+      <span style="font-size:12px;color:var(--muted)">Nilai estimasi (@Rp 95.000/tCO₂e)</span>
+      <span style="font-size:16px;font-weight:900;color:var(--amber)" id="bcRupiah">Rp 0</span>
+    </div>
+    <button class="btn-primary" id="btnSellCarbon" onclick="sellCarbon()" style="margin-top:10px">🌿 Jual Kredit ke Marketplace</button>
+  </div>
+
+  <button class="btn-primary" id="btnStartChain" onclick="startBlockchain()">⛓️ Mulai Proses Blockchain</button>
+  <button class="btn-secondary" onclick="goPage('p3')">← Kembali ke AI Verifikasi</button>
+</section>
+
+<!-- ===== PAGE 5: DASHBOARD DAMPAK ===== -->
+<section id="p5">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+    <div>
+      <div class="step-badge">📈 Dashboard · Real-time</div>
+      <div class="page-title">Pelacakan Dampak</div>
+    </div>
+    <div style="font-size:28px">🌍</div>
+  </div>
+
+  <!-- Carousel dampak -->
+  <div class="carousel-wrap" id="carousel5" style="height:160px;margin-bottom:16px">
+    <div class="carousel-track" id="track5" style="height:100%">
+      <div class="carousel-slide">
+        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800&q=80" alt="Dampak">
+        <div class="slide-overlay"><div><div class="slide-caption">🌿 Total 18.4 tCO₂e Tersertifikasi</div><div class="slide-sub">Setara 1.840 pohon dewasa selama 10 tahun</div></div></div>
+      </div>
+      <div class="carousel-slide">
+        <img src="https://images.unsplash.com/photo-1508193638397-1c4234db14d8?w=800&q=80" alt="Komunitas">
+        <div class="slide-overlay"><div><div class="slide-caption">💧 Konservasi Ekosistem</div><div class="slide-sub">3 proyek aktif · 96% tingkat kelangsungan</div></div></div>
+      </div>
+      <div class="carousel-slide">
+        <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=800&q=80" alt="Energi">
+        <div class="slide-overlay"><div><div class="slide-caption">⚡ 22.000 kWh Energi Bersih</div><div class="slide-sub">Penghematan energi panel surya komunitas</div></div></div>
+      </div>
+    </div>
+    <button class="carousel-btn cbtn-left" onclick="carouselPrev('carousel5','track5',3)">‹</button>
+    <button class="carousel-btn cbtn-right" onclick="carouselNext('carousel5','track5',3)">›</button>
+    <div class="carousel-dots" id="dots5">
+      <div class="c-dot active"></div><div class="c-dot"></div><div class="c-dot"></div>
+    </div>
+  </div>
+
+  <div class="impact-card">
+    <div style="font-size:11px;opacity:.7;font-weight:600">Total Kredit Karbon Bersertifikat</div>
+    <div class="impact-total" id="d-totalCarbon">18.4 <span style="font-size:20px;font-weight:500">tCO₂e</span></div>
+    <div class="impact-grid">
+      <div class="impact-stat">
+        <div class="impact-stat-val" id="d-trees">1.840</div>
+        <div class="impact-stat-label">🌳 Pohon Setara</div>
+      </div>
+      <div class="impact-stat">
+        <div class="impact-stat-val" id="d-kwh">22.000</div>
+        <div class="impact-stat-label">⚡ kWh Bersih</div>
+      </div>
+      <div class="impact-stat">
+        <div class="impact-stat-val" id="d-projects">3</div>
+        <div class="impact-stat-label">📋 Proyek Aktif</div>
+      </div>
+      <div class="impact-stat">
+        <div class="impact-stat-val">96%</div>
+        <div class="impact-stat-label">✅ Survival Rate</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-wrap">
+    <div style="font-size:12px;font-weight:800;margin-bottom:10px">📈 Pertumbuhan Kredit Karbon</div>
+    <canvas id="impactChart" height="130"></canvas>
+  </div>
+
+    <!-- CERTIFICATE SECTION -->
+  <div class="card" style="background: linear-gradient(135deg, #fff 0%, #fafef5 100%); border: 2px solid #34d399; position: relative; overflow: hidden;">
+    <div style="position: absolute; top: -20px; right: -20px; width: 100px; height: 100px; background: radial-gradient(circle, rgba(52,211,153,0.1) 0%, rgba(52,211,153,0) 70%); border-radius: 50%;"></div>
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+      <div>
+        <div style="font-size: 10px; font-weight: 800; color: var(--green-mid); letter-spacing: 2px;">CERTIFICATE OF CARBON CREDIT</div>
+        <div style="font-size: 14px; font-weight: 900; color: var(--green-dark);">Sertifikat Karbon Digital</div>
+      </div>
+      <div style="background: var(--green-dark); border-radius: 30px; padding: 6px 12px;">
+        <div style="font-size: 8px; color: #fff; font-weight: 600;">VERIFIED ON-CHAIN</div>
+      </div>
+    </div>
+    
+    <div style="border-top: 1px dashed #cbd5e1; padding-top: 15px; margin-bottom: 15px;">
+      <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+        <span style="font-size: 10px; color: #475569;">No. Sertifikat</span>
+        <span style="font-size: 9px; font-family: 'JetBrains Mono', monospace; color: var(--green-dark);" id="certNumber">ECN-2026-000001</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+        <span style="font-size: 10px; color: #475569;">Nama Peserta</span>
+        <span style="font-size: 11px; font-weight: 700; color: #0a3b2f;" id="certName">Bintang Permana</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+        <span style="font-size: 10px; color: #475569;">Aksi Iklim</span>
+        <span style="font-size: 11px; font-weight: 700; color: #0a3b2f;" id="certActivity">Penanaman Pohon</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+        <span style="font-size: 10px; color: #475569;">Kredit Karbon Tersertifikasi</span>
+        <span style="font-size: 18px; font-weight: 900; color: var(--green-dark);"><span id="certCarbon">18.4</span> tCO₂e</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+        <span style="font-size: 10px; color: #475569;">Tanggal Issuance</span>
+        <span style="font-size: 10px; font-weight: 500;" id="certDate">2026-05-12</span>
+      </div>
+      <div style="background: #f1f5f9; border-radius: 10px; padding: 8px; margin-top: 8px;">
+        <div style="font-size: 8px; color: #475569; margin-bottom: 4px;">🔗 Blockchain Transaction Hash</div>
+        <div style="font-size: 7px; font-family: monospace; word-break: break-all; color: #0e7c4c;" id="certTxHash">0xc4e5d2f1a8b9c7d6e0f1a2b3c4d5e6f7a8b9c0d1</div>
+      </div>
+    </div>
+    
+    <div style="display: flex; gap: 10px;">
+      <button class="btn-small" id="downloadCertBtn" style="flex:1; background: linear-gradient(135deg, #0a3b2f, #1b5e46); color: #fff; border: none;" onclick="downloadCertificate()">
+        📄 Download Sertifikat (PDF)
+      </button>
+      <button class="btn-small" id="shareCertBtn" style="background: #f1f5f9; color: var(--green-dark);" onclick="shareCertificate()">
+        🔗 Bagikan
+      </button>
+    </div>
+  </div>
+
+  <div class="alert alert-amber">
+    <span style="font-size:18px">🤖</span>
+    <div>
+      <div style="font-size:11px;font-weight:800;color:#92400e">AI Monitoring Berkelanjutan</div>
+      <div style="font-size:10px;color:#b45309">Tingkat kelangsungan pohon <b>96%</b> · Update setiap 30 hari via satelit</div>
+    </div>
+  </div>
+
+  <button class="btn-primary" onclick="goPage('p6')">💳 Buka Dompet Digital →</button>
+</section>
+
+<!-- ===== PAGE 6: WALLET ===== -->
+<section id="p6">
+  <div class="step-badge">💳 Langkah 6/6 · Dompet</div>
+  <div class="page-title">Dompet EcoChain</div>
+  <div class="page-sub">Kelola saldo hasil penjualan kredit karbon</div>
+
+  <div class="balance-hero">
+    <div class="balance-bg-circle" style="width:120px;height:120px;right:-20px;top:-30px"></div>
+    <div class="balance-bg-circle" style="width:80px;height:80px;left:-10px;bottom:-20px"></div>
+    <div style="position:relative;z-index:1">
+      <div class="balance-label">Total Saldo Tersedia</div>
+      <div class="balance-amount" id="w-balance">Rp 0</div>
+      <div class="balance-row">
+        <div>
+          <div style="font-size:10px;color:rgba(255,255,255,.6)">Ekuivalen Karbon</div>
+          <div style="font-size:14px;font-weight:800" id="w-carbon-equiv">0 tCO₂e</div>
+        </div>
+        <div style="background:rgba(52,211,153,.2);border:1px solid rgba(52,211,153,.4);border-radius:12px;padding:8px 12px;text-align:center">
+          <div style="font-size:10px;color:var(--green-accent)">Nilai Pasar</div>
+          <div style="font-size:13px;font-weight:900;color:#fff" id="w-trend">+12% ↗</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-icon">🌿</div><div class="stat-label">Karbon Aktif</div><div class="stat-value" id="w-carbonActive">0 tCO₂e</div></div>
+    <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-label">Kredit Terjual</div><div class="stat-value" id="w-creditSold">0 tCO₂e</div></div>
+  </div>
+
+  <!-- Carousel marketplace -->
+  <div class="carousel-wrap" style="height:120px;margin-bottom:16px" id="carousel6">
+    <div class="carousel-track" id="track6" style="height:100%">
+      <div class="carousel-slide">
+        <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&q=80" alt="Marketplace">
+        <div class="slide-overlay"><div><div class="slide-caption">🌐 Marketplace Karbon Global</div><div class="slide-sub">Harga: Rp 85.000–110.000/tCO₂e</div></div></div>
+      </div>
+      <div class="carousel-slide">
+        <img src="https://images.unsplash.com/photo-1579621970795-87facc2f976d?w=800&q=80" alt="Transfer">
+        <div class="slide-overlay"><div><div class="slide-caption">💸 Tarik ke Bank / E-Wallet</div><div class="slide-sub">Transfer instan ke BCA, Mandiri, GoPay, OVO</div></div></div>
+      </div>
+    </div>
+    <button class="carousel-btn cbtn-left" onclick="carouselPrev('carousel6','track6',2)">‹</button>
+    <button class="carousel-btn cbtn-right" onclick="carouselNext('carousel6','track6',2)">›</button>
+    <div class="carousel-dots" id="dots6"><div class="c-dot active"></div><div class="c-dot"></div></div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:13px;font-weight:900;margin-bottom:14px;display:flex;align-items:center;gap:8px">💸 Tarik Saldo ke Rekening</div>
+    <div class="form-group">
+      <label class="form-label">Jumlah Penarikan (Rp)</label>
+      <div style="position:relative">
+        <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:800;color:var(--muted)">Rp</span>
+        <input class="form-input" type="number" id="w-amount" placeholder="50.000" style="padding-left:36px;font-size:15px;font-weight:800">
+      </div>
+      <button class="btn-max" onclick="setMaxWithdraw()">Tarik Semua (Maksimal)</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Nomor Rekening / Akun</label>
+      <input class="form-input" type="text" id="w-account" placeholder="cth: 0123456789 (BCA)">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Metode Transfer</label>
+      <div class="method-grid">
+        <div class="method-card selected" onclick="selectMethod(this,'bank')" id="m-bank"><span class="method-icon">🏦</span><span class="method-name">Bank</span></div>
+        <div class="method-card" onclick="selectMethod(this,'ewallet')" id="m-ewallet"><span class="method-icon">📱</span><span class="method-name">E-Wallet</span></div>
+        <div class="method-card" onclick="selectMethod(this,'usdc')" id="m-usdc"><span class="method-icon">🪙</span><span class="method-name">USDC</span></div>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="processWithdraw()">💰 Konfirmasi Penarikan</button>
+  </div>
+
+  <!-- Riwayat -->
+  <div class="card" style="padding:0;overflow:hidden">
+    <div style="padding:14px 16px;border-bottom:1px solid var(--border);font-size:13px;font-weight:900;display:flex;justify-content:space-between;align-items:center">
+      <span>📋 Riwayat Transaksi</span>
+      <button class="btn-small" onclick="clearHistory()">Hapus</button>
+    </div>
+    <div id="w-history" style="max-height:260px;overflow-y:auto">
+      <div style="padding:20px;text-align:center;color:var(--muted);font-size:12px">Belum ada transaksi</div>
+    </div>
+  </div>
+
+  <button class="btn-secondary" onclick="goPage('p5')">← Kembali ke Dashboard</button>
+</section>
+
+</main>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" id="nb1" onclick="goPage('p1');setActiveNav(this)">
+    <span class="nb-icon">👤</span><span class="nb-label">Profil</span>
+  </button>
+  <button class="nav-btn" id="nb2" onclick="goPage('p2');setActiveNav(this)">
+    <span class="nb-icon">📋</span><span class="nb-label">Proyek</span>
+  </button>
+  <button class="nav-center" id="nbc" onclick="goPage('p3');setActiveNav(document.getElementById('nb3'))">🤖</button>
+  <button class="nav-btn" id="nb3" onclick="goPage('p3');setActiveNav(this)" style="display:none"></button>
+  <button class="nav-btn" id="nb4" onclick="goPage('p4');setActiveNav(this)">
+    <span class="nb-icon">⛓️</span><span class="nb-label">Chain</span>
+  </button>
+  <button class="nav-btn" id="nb5" onclick="goPage('p5');setActiveNav(this)">
+    <span class="nb-icon">📈</span><span class="nb-label">Dampak</span>
+  </button>
+  <button class="nav-btn" id="nb6" onclick="goPage('p6');setActiveNav(this)">
+    <span class="nb-icon">💳</span><span class="nb-label">Dompet</span>
+  </button>
+</nav>
+
+</div>
+
+<!-- CONFETTI CONTAINER -->
+<div id="confettiContainer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+// ============ STATE ============
+let state = {
+  role:'penanam', activity:'pohon', activityRate:2.1,
+  luas:0, carbonEstimate:0,
+  aiScore:0, aiComplete:false,
+  blockchainComplete:false,
+  wallet:{ balance:1240000, carbonActive:14.2, creditSold:4.2, history:[
+    {type:'sell',amount:456000,date:'2026-05-10',desc:'Penjualan 4.8 tCO₂e · Hash 0x9f3a'},
+    {type:'withdraw',amount:-200000,date:'2026-05-05',desc:'Penarikan → BCA 1234xxxx'},
+    {type:'sell',amount:285000,date:'2026-04-22',desc:'Penjualan 3.0 tCO₂e · Hash 0x2b1a'},
+  ]},
+  selectedMethod:'bank',
+  carouselIndexes:{}
+};
+const PRICE_PER_TON = 95000;
+
+// ============ STORAGE ============
+function saveState(){ try{localStorage.setItem('eco_st',JSON.stringify(state.wallet))}catch(e){} }
+function loadState(){ try{const s=localStorage.getItem('eco_st');if(s)state.wallet=JSON.parse(s)}catch(e){} }
+loadState();
+
+// ============ NAVIGATION ============
+function goPage(id){
+  document.querySelectorAll('section').forEach(s=>{ s.classList.remove('active'); });
+  const el = document.getElementById(id);
+  el.style.opacity='0'; el.style.transform='translateY(12px)';
+  el.classList.add('active');
+  requestAnimationFrame(()=>{
+    el.style.transition='opacity .35s ease,transform .35s ease';
+    el.style.opacity='1'; el.style.transform='translateY(0)';
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='p5') initDashboard();
+  if(id==='p6') updateWalletUI();
+}
+
+function setActiveNav(btn){
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+}
+
+// ============ CAROUSEL ============
+function carouselGo(trackId, total, idx, dotsId){
+  const track = document.getElementById(trackId);
+  track.style.transform = `translateX(-${idx*100}%)`;
+  state.carouselIndexes[trackId] = idx;
+  if(dotsId){
+    const dots = document.getElementById(dotsId);
+    if(dots) dots.querySelectorAll('.c-dot').forEach((d,i)=>d.classList.toggle('active',i===idx));
+  }
+}
+
+function carouselNext(wrapId, trackId, total){
+  const cur = state.carouselIndexes[trackId]||0;
+  const next = (cur+1)%total;
+  const dotsId = wrapId.replace('carousel','dots');
+  carouselGo(trackId, total, next, dotsId);
+}
+
+function carouselPrev(wrapId, trackId, total){
+  const cur = state.carouselIndexes[trackId]||0;
+  const prev = (cur-1+total)%total;
+  const dotsId = wrapId.replace('carousel','dots');
+  carouselGo(trackId, total, prev, dotsId);
+}
+
+// Auto-play carousels
+setInterval(()=>{
+  [['carousel1','track1',4],['carousel2','track2',3],['carousel3','track3',3],
+   ['carousel4','track4',2],['carousel5','track5',3],['carousel6','track6',2]]
+  .forEach(([w,t,n])=>{ const s=document.getElementById(w); if(s&&s.closest('section')&&s.closest('section').classList.contains('active')) carouselNext(w,t,n); });
+},4000);
+
+// ============ TOAST ============
+function toast(msg, type='info', dur=3000){
+  document.querySelectorAll('.toast').forEach(t=>t.remove());
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(), dur);
+}
+
+// ============ CONFETTI ============
+function confetti(){
+  const colors=['#34d399','#f59e0b','#3b82f6','#8b5cf6','#ef4444','#06b6d4'];
+  for(let i=0;i<35;i++){
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.cssText = `left:${Math.random()*100}vw;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${1.5+Math.random()*2}s;animation-delay:${Math.random()*.8}s;top:-10px;position:fixed;z-index:9999;width:${6+Math.random()*8}px;height:${6+Math.random()*8}px`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(), 3500);
+  }
+}
+
+// ============ PAGE 1: PROFIL ============
+function selectRole(el, role){
+  document.querySelectorAll('.role-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  state.role = role;
+  toast(`Peran dipilih: ${el.querySelector('.role-name').textContent}`, 'success');
+}
+
+function triggerKTPUpload(){ document.getElementById('ktpFileInput').click(); }
+
+function handleKTPUpload(input){
+  if(!input.files.length) return;
+  const file = input.files[0];
+  const prog = document.getElementById('ktpProgress');
+  const fill = document.getElementById('ktpProgressFill');
+  const progText = document.getElementById('ktpProgressText');
+  prog.style.display='block';
+  let pct = 0;
+  const iv = setInterval(()=>{
+    pct += Math.random()*20+5;
+    if(pct>100) pct=100;
+    fill.style.width = pct+'%';
+    progText.textContent = pct<100 ? `Mengunggah... ${Math.round(pct)}%` : '✅ Upload selesai!';
+    if(pct>=100){
+      clearInterval(iv);
+      setTimeout(()=>{
+        prog.style.display='none';
+        document.getElementById('ktpUploaded').style.display='block';
+        document.getElementById('ktpFileName').textContent = file.name;
+        toast('✅ KTP berhasil diunggah & dienkripsi!','success');
+      },500);
+    }
+  },120);
+}
+
+function removeKTP(){
+  document.getElementById('ktpUploaded').style.display='none';
+  document.getElementById('ktpFileInput').value='';
+  toast('File KTP dihapus','info');
+}
+
+function goToProject(){
+  const nama = document.getElementById('namaInput').value.trim();
+  const telp = document.getElementById('teleponInput').value.trim();
+  const kota = document.getElementById('kotaInput').value;
+  if(!nama){ toast('Masukkan nama lengkap Anda','error'); return; }
+  if(!telp){ toast('Masukkan nomor telepon','error'); return; }
+  if(!kota){ toast('Pilih kabupaten/kota','error'); return; }
+  toast(`✅ Profil ${nama} tersimpan!`,'success');
+  setTimeout(()=>{ goPage('p2'); setActiveNav(document.getElementById('nb2')); },600);
+}
+
+// ============ PAGE 2: PROYEK ============
+function getGPS(){
+  const btn = document.querySelector('.gps-btn');
+  btn.textContent = '⏳ Mencari...';
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(
+      pos=>{
+        const lat = pos.coords.latitude.toFixed(4);
+        const lng = pos.coords.longitude.toFixed(4);
+        document.getElementById('gpsInput').value = `${lat}, ${lng}`;
+        document.getElementById('gpsStatus').style.display='block';
+        document.getElementById('satCoord').textContent = `${lat}, ${lng}`;
+        btn.textContent = '🛰️ Otomatis';
+        toast('✅ Lokasi GPS berhasil dideteksi!','success');
+      },
+      ()=>{
+        document.getElementById('gpsStatus').style.display='block';
+        document.getElementById('gpsStatus').textContent='✅ Lokasi disimulasikan: Bogor, Jawa Barat';
+        btn.textContent = '🛰️ Otomatis';
+        toast('Menggunakan lokasi simulasi','info');
+      }
+    );
+  } else {
+    btn.textContent = '🛰️ Otomatis';
+    toast('Lokasi disimulasikan','info');
+    document.getElementById('gpsStatus').style.display='block';
+  }
+}
+
+function selectActivity(el, act, rate){
+  document.querySelectorAll('.activity-item').forEach(a=>a.classList.remove('active'));
+  el.classList.add('active');
+  state.activity = act;
+  state.activityRate = rate;
+  const labels = {pohon:'Jumlah Pohon',kompos:'Jumlah Tumpukan Kompos (m³)',solar:'Daya Panel (kWp)',gambut:'Luas Lahan Gambut (ha)'};
+  document.getElementById('luasLabel').textContent = labels[act]||'Luas / Jumlah';
+  calcCarbon();
+}
+
+function calcCarbon(){
+  const val = parseFloat(document.getElementById('luasInput').value)||0;
+  state.luas = val;
+  if(!val){ document.getElementById('treeCounter').style.display='none'; return; }
+  
+  let tco2 = 0;
+  if(state.activity==='pohon') tco2 = val * 0.015;
+  else if(state.activity==='solar') tco2 = val * state.activityRate;
+  else if(state.activity==='gambut') tco2 = val * state.activityRate;
+  else tco2 = val * 0.05;
+  
+  tco2 = Math.max(0.1, parseFloat(tco2.toFixed(2)));
+  state.carbonEstimate = tco2;
+  const rupiah = Math.round(tco2 * PRICE_PER_TON);
+  
+  document.getElementById('treeCounter').style.display='flex';
+  document.getElementById('carbonEstimate').textContent = `${tco2} tCO₂e`;
+  document.getElementById('rupiahEstimate').textContent = `Rp ${rupiah.toLocaleString('id-ID')}`;
+  
+  const conf = Math.min(95, 60+val*0.01);
+  document.getElementById('aiFill').style.width=conf+'%';
+  document.getElementById('aiConfText').textContent=`Confidence: ${Math.round(conf)}%`;
+  document.getElementById('aiEstimateText').textContent=`Estimasi: ${tco2} tCO₂e · Nilai ≈ Rp ${rupiah.toLocaleString('id-ID')}`;
+}
+
+function handleMediaUpload(input){
+  if(!input.files.length) return;
+  const prog = document.getElementById('mediaProgress');
+  const fill = document.getElementById('mediaProgressFill');
+  const grid = document.getElementById('mediaPreviewGrid');
+  prog.style.display='block';
+  let pct=0;
+  const iv=setInterval(()=>{
+    pct+=15+Math.random()*20;
+    if(pct>100) pct=100;
+    fill.style.width=pct+'%';
+    document.getElementById('mediaProgressText').textContent=`Menganalisis geotagging... ${Math.round(pct)}%`;
+    if(pct>=100){
+      clearInterval(iv);
+      prog.style.display='none';
+      grid.innerHTML='';
+      const emojis=['🌳','📸','🌿','☀️','🌾','🏡'];
+      Array.from(input.files).slice(0,6).forEach((f,i)=>{
+        const url=URL.createObjectURL(f);
+        const div=document.createElement('div');
+        div.style.cssText='aspect-ratio:1;border-radius:10px;overflow:hidden;background:#f0fdf4;border:1px solid var(--green-soft);position:relative';
+        const img=document.createElement('img');
+        img.src=url; img.style.cssText='width:100%;height:100%;object-fit:cover';
+        const badge=document.createElement('div');
+        badge.style.cssText='position:absolute;bottom:3px;left:3px;background:rgba(10,59,47,.8);color:#fff;font-size:8px;padding:2px 5px;border-radius:4px';
+        badge.textContent='📍 GPS';
+        div.appendChild(img); div.appendChild(badge);
+        grid.appendChild(div);
+      });
+      toast(`✅ ${input.files.length} file berhasil dianalisis!`,'success');
+    }
+  },100);
+}
+
+function goToAI(){
+  const luas=document.getElementById('luasInput').value;
+  if(!luas){ toast('Masukkan luas lahan atau jumlah pohon','error'); return; }
+  toast('✅ Data proyek tersimpan!','success');
+  setTimeout(()=>{ goPage('p3'); },600);
+}
+
+// ============ PAGE 3: AI VERIFICATION ============
+function runAIVerification(){
+  document.getElementById('btnStartAI').style.display='none';
+  
+  const scoreEl=document.getElementById('aiScoreDisplay');
+  const fillEl=document.getElementById('aiScoreFill');
+  const treesEl=document.getElementById('treesDetected');
+  const ndviEl=document.getElementById('ndviVal');
+  
+  let score=0; const target=94;
+  const iv=setInterval(()=>{
+    score=Math.min(score+2,target);
+    scoreEl.textContent=score+'%';
+    fillEl.style.width=score+'%';
+    state.aiScore=score;
+    if(score>=target){
+      clearInterval(iv);
+      const trees=Math.round(state.luas||127);
+      treesEl.textContent=`${trees} unit`;
+      ndviEl.textContent='0.76';
+      
+      // Show result card
+      const rc=document.getElementById('aiResultCard');
+      rc.style.display='block';
+      document.getElementById('r-luas').textContent=state.luas?`${state.luas} ${state.activity==='pohon'?'pohon':'m²/unit'}`:'~5.000 m²';
+      document.getElementById('r-carbon').textContent=`${state.carbonEstimate||4.8} tCO₂e`;
+      document.getElementById('bc-conf').textContent='94%';
+      
+      state.aiComplete=true;
+      document.getElementById('btnToBlockchain').style.display='flex';
+      
+      // Update blockchain data
+      const hash='0x'+Array.from({length:40},()=>'0123456789abcdef'[Math.floor(Math.random()*16)]).join('');
+      document.getElementById('blockchainHash').textContent=hash;
+      document.getElementById('bcCarbonTotal').textContent=`${state.carbonEstimate||4.8} tCO₂e`;
+      document.getElementById('bcRupiah').textContent=`Rp ${((state.carbonEstimate||4.8)*PRICE_PER_TON).toLocaleString('id-ID')}`;
+      
+      toast('✅ Verifikasi AI selesai! Confidence 94%','success');
+    }
+  },60);
+  
+  // Toast chain
+  setTimeout(()=>toast('🛰️ Mengunduh citra satelit Sentinel-2...','info'),500);
+  setTimeout(()=>toast('🔍 Analisis NDVI sedang berjalan...','info'),2500);
+}
+
+// ============ PAGE 4: BLOCKCHAIN ============
+let blockchainTimer=null;
+function startBlockchain(){
+  document.getElementById('btnStartChain').style.display='none';
+  
+  function markStep(n, delay){
+    setTimeout(()=>{
+      document.getElementById(`bsn${n}`).classList.add('done');
+      document.getElementById(`bss${n}`).classList.add('ok');
+      document.getElementById(`bss${n}`).textContent='✓ Selesai';
+      if(n===4){
+        state.blockchainComplete=true;
+        document.getElementById('btnSellCarbon').style.display='flex';
+        toast('🎉 Data berhasil dicatat di Polygon blockchain!','success');
+      }
+    },delay);
+  }
+  markStep(2,1200);
+  markStep(3,3000);
+  markStep(4,5500);
+  toast('⛓️ Memulai proses pencatatan blockchain...','info');
+}
+
+function sellCarbon(){
+  const carbon=state.carbonEstimate||4.8;
+  const earned=Math.round(carbon*PRICE_PER_TON);
+  state.wallet.balance+=earned;
+  state.wallet.carbonActive=Math.max(0,state.wallet.carbonActive-carbon);
+  state.wallet.creditSold=parseFloat((state.wallet.creditSold+carbon).toFixed(1));
+  const hash='0x'+Array.from({length:8},()=>'0123456789abcdef'[Math.floor(Math.random()*16)]).join('');
+  state.wallet.history.unshift({type:'sell',amount:earned,date:new Date().toISOString().slice(0,10),desc:`Penjualan ${carbon} tCO₂e · Hash ${hash}`});
+  saveState(); updateWalletUI();
+  confetti();
+  toast(`🌿 Berhasil menjual ${carbon} tCO₂e! +Rp ${earned.toLocaleString('id-ID')}`,'success',4000);
+  setTimeout(()=>{ goPage('p6'); setActiveNav(document.getElementById('nb6')); },2000);
+}
+
+// ==================== CERTIFICATE FUNCTIONS ====================
+function updateCertificateDisplay() {
+  try {
+    // Ambil data dari localStorage atau state
+    const userData = JSON.parse(localStorage.getItem('ecochain_user') || '{}');
+    const projectData = JSON.parse(localStorage.getItem('ecochain_project') || '{}');
+    const blockchainData = JSON.parse(localStorage.getItem('ecochain_blockchain') || '{}');
+    
+    // Update elemen sertifikat
+    const certNumberElem = document.getElementById('certNumber');
+    const certNameElem = document.getElementById('certName');
+    const certActivityElem = document.getElementById('certActivity');
+    const certCarbonElem = document.getElementById('certCarbon');
+    const certDateElem = document.getElementById('certDate');
+    const certTxHashElem = document.getElementById('certTxHash');
+    
+    if (certNumberElem) {
+      // Generate nomor sertifikat unik
+      const date = new Date();
+      const year = date.getFullYear();
+      const random = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
+      certNumberElem.innerText = `ECN-${year}-${random}`;
+    }
+    
+    if (certNameElem) {
+      certNameElem.innerText = userData.nama || 'Pengguna Terdaftar';
+    }
+    
+    if (certActivityElem) {
+      const activityMap = {
+        'pohon': '🌳 Penanaman Pohon',
+        'kompos': '♻️ Pengomposan',
+        'solar': '☀️ Panel Surya',
+        'gambut': '🌊 Konservasi Gambut'
+      };
+      const activity = projectData.activity || 'pohon';
+      certActivityElem.innerHTML = activityMap[activity] || 'Aksi Iklim';
+    }
+    
+    if (certCarbonElem) {
+      const carbonTotal = blockchainData.carbonTotal || projectData.carbonEstimate || 0;
+      certCarbonElem.innerText = carbonTotal;
+    }
+    
+    if (certDateElem) {
+      const today = new Date();
+      certDateElem.innerText = today.toISOString().split('T')[0];
+    }
+    
+    if (certTxHashElem && blockchainData.txHash) {
+      certTxHashElem.innerText = blockchainData.txHash;
+    } else if (certTxHashElem) {
+      // Generate dummy hash jika belum ada
+      certTxHashElem.innerText = '0x' + Array.from({length: 40}, () => Math.floor(Math.random() * 16).toString(16)).join('');
+    }
+  } catch(e) {
+    console.warn('Error updating certificate:', e);
+  }
+}
+
+function generateCertificateHTML() {
+  const certNumber = document.getElementById('certNumber')?.innerText || 'ECN-2026-000001';
+  const certName = document.getElementById('certName')?.innerText || 'Pengguna';
+  const certActivity = document.getElementById('certActivity')?.innerHTML || 'Aksi Iklim';
+  const certCarbon = document.getElementById('certCarbon')?.innerText || '0';
+  const certDate = document.getElementById('certDate')?.innerText || new Date().toISOString().split('T')[0];
+  const certTxHash = document.getElementById('certTxHash')?.innerText || '';
+  
+  // Data untuk QR code (verification link)
+  const verificationUrl = `https://ecochain-nusantara.vercel.app/verify/${certNumber}`;
+  
+  return `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="UTF-8">
+      <title>Sertifikat Karbon - ${certNumber}</title>
+      <style>
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+        body {
+          font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+          background: #f0f4f0;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          min-height: 100vh;
+          padding: 30px;
+        }
+        .certificate {
+          max-width: 800px;
+          width: 100%;
+          background: white;
+          border-radius: 32px;
+          box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+          overflow: hidden;
+          border: 1px solid #34d399;
+        }
+        .cert-header {
+          background: linear-gradient(135deg, #062318, #1b5e46);
+          padding: 30px 30px 20px;
+          color: white;
+          text-align: center;
+        }
+        .cert-header h1 {
+          font-size: 24px;
+          letter-spacing: 2px;
+          margin-bottom: 8px;
+        }
+        .cert-header p {
+          font-size: 12px;
+          opacity: 0.8;
+        }
+        .cert-badge {
+          display: inline-block;
+          background: rgba(255,255,255,0.2);
+          border-radius: 30px;
+          padding: 6px 16px;
+          font-size: 11px;
+          font-weight: 600;
+          margin-top: 12px;
+        }
+        .cert-body {
+          padding: 30px;
+        }
+        .cert-title {
+          text-align: center;
+          margin-bottom: 25px;
+        }
+        .cert-title h2 {
+          font-size: 20px;
+          color: #0a3b2f;
+          margin-bottom: 6px;
+        }
+        .cert-title .sub {
+          font-size: 11px;
+          color: #64748b;
+        }
+        .cert-details {
+          background: #f8fafc;
+          border-radius: 20px;
+          padding: 20px;
+          margin-bottom: 20px;
+        }
+        .detail-row {
+          display: flex;
+          justify-content: space-between;
+          padding: 10px 0;
+          border-bottom: 1px solid #e2e8f0;
+        }
+        .detail-row:last-child {
+          border-bottom: none;
+        }
+        .detail-label {
+          font-size: 11px;
+          font-weight: 600;
+          color: #475569;
+        }
+        .detail-value {
+          font-size: 13px;
+          font-weight: 700;
+          color: #0a3b2f;
+        }
+        .carbon-amount {
+          background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+          border-radius: 16px;
+          padding: 15px;
+          text-align: center;
+          margin-bottom: 20px;
+        }
+        .carbon-amount .number {
+          font-size: 42px;
+          font-weight: 900;
+          color: #065f46;
+        }
+        .carbon-amount .unit {
+          font-size: 12px;
+          color: #047857;
+        }
+        .footer {
+          border-top: 1px solid #e2e8f0;
+          padding-top: 20px;
+          margin-top: 10px;
+          font-size: 9px;
+          color: #94a3b8;
+          text-align: center;
+        }
+        .tx-hash {
+          font-family: monospace;
+          font-size: 8px;
+          word-break: break-all;
+          background: #f1f5f9;
+          padding: 8px;
+          border-radius: 8px;
+          margin-top: 12px;
+        }
+      </style>
+    </head>
+    <body>
+      <div class="certificate">
+        <div class="cert-header">
+          <h1>🌿 EcoChain Nusantara</h1>
+          <p>Platform Karbon Digital · Blockchain Verified</p>
+          <div class="cert-badge">✅ CARBON CREDIT CERTIFICATE</div>
+        </div>
+        <div class="cert-body">
+          <div class="cert-title">
+            <h2>Sertifikat Pengurangan Emisi</h2>
+            <div class="sub">Verified Carbon Unit (VCU) · Verra Methodology</div>
+          </div>
+          
+          <div class="carbon-amount">
+            <div class="number">${certCarbon} <span class="unit">tCO₂e</span></div>
+            <div style="font-size: 10px; margin-top: 5px;">Kredit Karbon Tersertifikasi</div>
+          </div>
+          
+          <div class="cert-details">
+            <div class="detail-row">
+              <span class="detail-label">Nomor Sertifikat</span>
+              <span class="detail-value">${certNumber}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Nama Peserta</span>
+              <span class="detail-value">${certName}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Jenis Aksi Iklim</span>
+              <span class="detail-value">${certActivity.replace('🌳', '').replace('♻️', '').replace('☀️', '').replace('🌊', '')}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Tanggal Issuance</span>
+              <span class="detail-value">${certDate}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Metode Penghitungan</span>
+              <span class="detail-value">IPCC 2019 Tier 2</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Blockchain Network</span>
+              <span class="detail-value">Polygon Mainnet</span>
+            </div>
+          </div>
+          
+          <div class="tx-hash">
+            🔗 Transaction Hash: ${certTxHash}
+          </div>
+          
+          <div class="footer">
+            Sertifikat ini diterbitkan secara on-chain dan dapat diverifikasi kapan saja.<br>
+            EcoChain Nusantara · Mendukung Net Zero Indonesia 2060
+          </div>
+        </div>
+      </div>
+    </body>
+    </html>
+  `;
+}
+
+function downloadCertificate() {
+  try {
+    // Update data terbaru sebelum download
+    updateCertificateDisplay();
+    
+    const certHTML = generateCertificateHTML();
+    const blob = new Blob([certHTML], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    const certNumber = document.getElementById('certNumber')?.innerText || 'sertifikat';
+    a.download = `Sertifikat_Karbon_${certNumber}.html`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    
+    showToast('✓ Sertifikat berhasil diunduh', 'success');
+  } catch(e) {
+    console.error('Download error:', e);
+    showToast('Gagal mengunduh sertifikat', 'error');
+  }
+}
+
+function shareCertificate() {
+  updateCertificateDisplay();
+  const certNumber = document.getElementById('certNumber')?.innerText || '';
+  const certCarbon = document.getElementById('certCarbon')?.innerText || '0';
+  const shareText = `🌿 Saya telah mendapatkan Sertifikat Karbon ${certCarbon} tCO₂e dari EcoChain Nusantara! Nomor Sertifikat: ${certNumber}. Mari berkontribusi untuk bumi yang lebih hijau! #EcoChain #CarbonCredit`;
+  
+  if (navigator.share) {
+    navigator.share({
+      title: 'Sertifikat Karbon EcoChain',
+      text: shareText,
+    }).catch(() => {
+      copyToClipboard(shareText);
+      showToast('Teks berhasil disalin ke clipboard', 'success');
+    });
+  } else {
+    copyToClipboard(shareText);
+    showToast('Teks berhasil disalin ke clipboard', 'success');
+  }
+}
+
+function copyToClipboard(text) {
+  navigator.clipboard.writeText(text).then(() => {
+    // success
+  }).catch(() => {
+    prompt('Salin teks ini:', text);
+  });
+}
+
+// Panggil updateCertificateDisplay saat halaman dashboard dimuat
+// Tambahkan pada fungsi yang memuat dashboard (misal goPage atau renderDashboard)
+
+// ============ PAGE 5: DASHBOARD ============
+let chartInited=false;
+function initDashboard(){
+  const total=(state.wallet.carbonActive+state.wallet.creditSold).toFixed(1);
+  document.getElementById('d-totalCarbon').innerHTML=`${total} <span style="font-size:20px;font-weight:500">tCO₂e</span>`;
+  document.getElementById('d-trees').textContent=(parseFloat(total)*100).toLocaleString();
+  document.getElementById('d-kwh').textContent=(parseFloat(total)*1200).toLocaleString();
+  document.getElementById('d-projects').textContent='3';
+  
+  if(!chartInited){
+    chartInited=true;
+    const ctx=document.getElementById('impactChart')?.getContext('2d');
+    if(ctx){
+      new Chart(ctx,{
+        type:'line',
+        data:{
+          labels:['Feb','Mar','Apr','Mei'],
+          datasets:[{
+            label:'tCO₂e',
+            data:[2.3,5.1,9.2,parseFloat(total)],
+            borderColor:'#1b5e46',
+            backgroundColor:'rgba(27,94,70,.1)',
+            tension:0.4,fill:true,
+            pointBackgroundColor:'#1b5e46',pointRadius:5
+          }]
+        },
+        options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{grid:{color:'rgba(0,0,0,.05)'},ticks:{font:{size:10}}},x:{grid:{display:false},ticks:{font:{size:10}}}}}
+      });
+    }
+  }
+  
+  const latestHash=state.wallet.history[0]?.desc.match(/0x[0-9a-f]+/i)?.[0]||'0x8f3a...d9f2';
+  document.getElementById('d-hash').textContent=latestHash;
+}
+
+// ============ PAGE 6: WALLET ============
+function updateWalletUI(){
+  const w=state.wallet;
+  document.getElementById('w-balance').textContent='Rp '+w.balance.toLocaleString('id-ID');
+  document.getElementById('w-carbon-equiv').textContent=(w.balance/PRICE_PER_TON).toFixed(1)+' tCO₂e';
+  document.getElementById('w-carbonActive').textContent=w.carbonActive+' tCO₂e';
+  document.getElementById('w-creditSold').textContent=w.creditSold+' tCO₂e';
+  
+  const histDiv=document.getElementById('w-history');
+  if(w.history.length===0){
+    histDiv.innerHTML='<div style="padding:20px;text-align:center;color:var(--muted);font-size:12px">Belum ada transaksi</div>';
+    return;
+  }
+  histDiv.innerHTML=w.history.map(item=>`
+    <div class="hist-item">
+      <div class="hist-icon ${item.amount>0?'hist-green':'hist-red'}">${item.type==='sell'?'🌿':'💸'}</div>
+      <div class="hist-info">
+        <div class="hist-desc">${item.desc}</div>
+        <div class="hist-date">${item.date}</div>
+      </div>
+      <div class="hist-amount ${item.amount>0?'hist-plus':'hist-minus'}">${item.amount>0?'+':''}Rp ${Math.abs(item.amount).toLocaleString('id-ID')}</div>
+    </div>
+  `).join('');
+}
+
+function selectMethod(el, method){
+  document.querySelectorAll('.method-card').forEach(m=>m.classList.remove('selected'));
+  el.classList.add('selected');
+  state.selectedMethod=method;
+}
+
+function setMaxWithdraw(){
+  document.getElementById('w-amount').value=state.wallet.balance;
+}
+
+function processWithdraw(){
+  const amount=parseInt(document.getElementById('w-amount').value)||0;
+  const account=document.getElementById('w-account').value.trim();
+  if(amount<50000){ toast('Minimal penarikan Rp 50.000','error'); return; }
+  if(amount>state.wallet.balance){ toast('Saldo tidak mencukupi','error'); return; }
+  if(!account){ toast('Masukkan nomor rekening/akun','error'); return; }
+  
+  const methods={bank:'Bank',ewallet:'E-Wallet',usdc:'USDC'};
+  const mLabel=methods[state.selectedMethod]||'Bank';
+  
+  state.wallet.balance-=amount;
+  state.wallet.history.unshift({
+    type:'withdraw',amount:-amount,
+    date:new Date().toISOString().slice(0,10),
+    desc:`Penarikan → ${mLabel} ${account.slice(0,4)}xxxx`
+  });
+  if(state.wallet.history.length>20) state.wallet.history.pop();
+  saveState(); updateWalletUI();
+  document.getElementById('w-amount').value='';
+  document.getElementById('w-account').value='';
+  toast(`✅ Berhasil menarik Rp ${amount.toLocaleString('id-ID')} ke ${mLabel}!`,'success',4000);
+}
+
+function clearHistory(){
+  if(state.wallet.history.length===0){ toast('Riwayat sudah kosong','info'); return; }
+  state.wallet.history=[];
+  saveState(); updateWalletUI();
+  toast('Riwayat transaksi dihapus','info');
+}
+
+// ============ INIT ============
+updateWalletUI();
+// Satellite date
+document.getElementById('satDate').textContent=new Date().toISOString().slice(0,10);
+document.getElementById('bc-date').textContent=new Date().toISOString().slice(0,10);
+</script>
+</body>
+</html>
